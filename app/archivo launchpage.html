@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script> // Inicio del bloque JavaScript
+        window["sap-ushell-config"] = { // Objeto global de configuración del SAP Fiori Launchpad Sandbox
+            defaultRenderer: "fiori2", // Utiliza el renderizador estándar SAP Fiori 2.0
+            services: { // Configuración de servicios del Launchpad
+                NavTargetResolution: { // Servicio encargado de resolver la navegación entre aplicaciones
+                    config: { // Configuración específica del servicio
+                        allowTestUrlComponentConfig: true, // Permite usar configuraciones de prueba mediante parámetros URL
+                        enableClientSideTargetResolution: true // Resuelve la navegación directamente en el navegador sin Launchpad real
+                    } // Fin configuración
+                } // Fin NavTargetResolution
+            }, // Fin servicios
+            applications: { // Lista de aplicaciones disponibles en el Launchpad
+                "incidents-app": { // Identificador técnico de la aplicación
+                    title: "Incidents", // Texto que aparece en el tile
+                    description: "Incidents", // Descripción del tile
+                    additionalInformation: "SAPUI5.Component=ns.incidents", // Componente SAPUI5 definido en Component.js y manifest.json
+                    applicationType: "URL", // La aplicación se carga desde una URL
+                    url: "./incidents/webapp", // Ruta donde se encuentra la aplicación Fiori
+                    navigationMode: "embedded" // La aplicación se abre dentro del Launchpad
+                } // Fin aplicación incidents-app
+            } // Fin catálogo de aplicaciones
+        }; // Fin configuración sap-ushell-config
+    </script> // Fin del bloque JavaScript
+    <script src="https://ui5.sap.com/test-resources/sap/ushell/bootstrap/sandbox.js"></script>
+    <script src="https://ui5.sap.com/resources/sap-ui-core.js" data-sap-ui-libs="sap.m, sap.ushell, sap.fe.templates"
+        data-sap-ui-compatVersion="edge" data-sap-ui-theme="sap_horizon" data-sap-ui-frameOptions="allow"
+        data-sap-ui-bindingSyntax="complex"></script>
+    <script>
+        sap.ui.getCore().attachInit(function () {
+            sap.ushell.Container.createRenderer().placeAt('content');
+        });
+    </script>
+</head>
+
+<body class="sapUiBody" id="content"></body>
+
+</html>
